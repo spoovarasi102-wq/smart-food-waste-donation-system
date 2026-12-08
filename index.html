@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Smart Food Waste Donation System</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <!-- Navigation Header -->
+    <header class="main-header">
+        <h1>Smart Food Donation</h1>
+
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#availableDonations">Donations</a>
+            <a href="#ngoRequests">NGO Requests</a>
+            <a href="#adminDashboard">Admin</a>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero-section" id="home">
+
+        <div class="hero-content">
+            <p class="hero-tag">DONATE FOOD • SAVE LIVES</p>
+
+            <h2>Share Food,<br>Spread Happiness!</h2>
+
+            <p>
+                Our platform connects food donors with NGOs
+                to reduce food waste and help people in need.
+            </p>
+
+            <button onclick="donateFood()">
+                Donate Food Now
+            </button>
+        </div>
+
+        <div class="hero-image">
+            <img src="{{ url_for('static', filename='food_banner.jpg.jpeg') }}"
+                 alt="Food donation and helping people">
+        </div>
+
+    </section>
+
+    <!-- Welcome Section -->
+    <section class="welcome-section">
+        <h2>Together, We Can Make a Difference!</h2>
+
+        <p>
+            Every meal shared is a life touched.
+            Join our mission to reduce food waste.
+        </p>
+    </section>
+
+    <!-- Feature Cards -->
+    <section class="feature-section">
+
+        <div class="feature-card">
+            <h2>🍱 Donate Food</h2>
+            <p>Share surplus food with people who need it.</p>
+            <button onclick="donateFood()">Donate Food</button>
+        </div>
+
+        <div class="feature-card">
+            <h2>🤝 Register as NGO</h2>
+            <p>Join our network and help distribute food.</p>
+            <button onclick="registerNGO()">Register NGO</button>
+        </div>
+
+        <div class="feature-card">
+            <h2>📊 Admin Dashboard</h2>
+            <p>Manage donations, requests and registrations.</p>
+            <button onclick="document.getElementById('adminDashboard').scrollIntoView({behavior:'smooth'})">
+                View Dashboard
+            </button>
+        </div>
+
+    </section>
+
+    <!-- NGO Registration Form -->
+    <div id="ngoForm" style="display: none;">
+
+        <h2>NGO Registration Form</h2>
+
+        <form id="registrationForm">
+
+            <label>NGO Name:</label>
+            <input type="text" id="ngoName" required>
+
+            <label>Contact Person:</label>
+            <input type="text" id="contactPerson" required>
+
+            <label>Email Address:</label>
+            <input type="email" id="ngoEmail" required>
+
+            <label>Phone Number:</label>
+            <input type="tel" id="ngoPhone"
+                   pattern="[0-9]{10}" maxlength="10" required>
+
+            <label>NGO Address:</label>
+            <input type="text" id="ngoAddress" required>
+
+            <button type="submit">Register NGO</button>
+
+        </form>
+    </div>
+
+    <!-- Food Donation Form -->
+    <div id="donationForm" style="display: none;">
+
+        <h2>Food Donation Form</h2>
+
+        <form id="foodForm">
+
+            <label>Donor Name:</label>
+            <input type="text" id="donorName" required>
+
+            <label>Food Name:</label>
+            <input type="text" id="foodName" required>
+
+            <label>Food Quantity (number of plates):</label>
+            <input type="number" id="foodQuantity" min="1" required>
+
+            <label>Food Type:</label>
+            <select id="foodType" required>
+                <option value="">Select Food Type</option>
+                <option value="Cooked Food">Cooked Food</option>
+                <option value="Packed Food">Packed Food</option>
+                <option value="Fruits and Vegetables">Fruits and Vegetables</option>
+            </select>
+
+            <label>Pickup Location:</label>
+            <input type="text" id="pickupLocation" required>
+
+            <label>Contact Number:</label>
+            <input type="tel" id="contactNumber"
+                   pattern="[0-9]{10}" maxlength="10" required>
+
+            <label>Food Preparation Date:</label>
+            <input type="date" id="preparationDate" required>
+
+            <button type="submit">Submit Donation</button>
+
+        </form>
+    </div>
+
+    <!-- Available Food Donations -->
+    <div id="availableDonations">
+        <h2>Available Food Donations</h2>
+        <p>Food donations will appear here.</p>
+        <div id="foodList"></div>
+    </div>
+
+    <!-- NGO Food Requests -->
+    <div id="ngoRequests">
+        <h2>NGO Food Requests</h2>
+
+        <div id="requestList">
+            <p>No food requests yet.</p>
+        </div>
+    </div>
+
+    <!-- Admin Dashboard -->
+    <div id="adminDashboard">
+
+        <h2>Admin Dashboard</h2>
+
+        <div class="dashboard-card">
+            <h3>Total Food Donations</h3>
+            <p id="totalDonations">0</p>
+        </div>
+
+        <div class="dashboard-card">
+            <h3>Total NGO Requests</h3>
+            <p id="totalRequests">0</p>
+        </div>
+
+        <div class="dashboard-card">
+            <h3>Total NGO Registrations</h3>
+            <p id="totalNGOs">0</p>
+        </div>
+
+        <div class="dashboard-card">
+            <h3>Total Food Plates Donated</h3>
+            <p id="totalPlates">0</p>
+        </div>
+
+        <div class="dashboard-card">
+            <h3>Available Food Donations</h3>
+            <p id="availableCount">0</p>
+        </div>
+
+        <div class="dashboard-card">
+            <h3>Reserved Food Donations</h3>
+            <p id="reservedCount">0</p>
+        </div>
+
+        <div class="dashboard-card">
+            <h3>Registered NGOs</h3>
+            <div id="ngoList">
+                <p>No NGOs registered yet.</p>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <h2>Share Food, Spread Happiness!</h2>
+        <p>Together we can build a hunger-free world.</p>
+        <p>Smart Food Waste Donation System</p>
+    </footer>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>

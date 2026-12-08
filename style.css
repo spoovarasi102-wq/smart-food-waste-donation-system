@@ -1,0 +1,488 @@
+/* Smart Food Donation System - Modern Design */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #EAF4EC;
+    margin: 0;
+    padding: 0;
+    text-align: center;
+    color: #263b2d;
+}
+
+/* Main heading */
+h1 {
+    background: linear-gradient(135deg, #176b3a, #28a45a);
+    color: white;
+    padding: 30px 15px;
+    margin: 0;
+    font-size: 30px;
+    letter-spacing: 0.5px;
+}
+
+/* Section headings */
+h2 {
+    color: #197641;
+    margin-top: 35px;
+    font-size: 25px;
+}
+
+/* Paragraphs */
+p {
+    color: #4b5b50;
+    font-size: 16px;
+    line-height: 1.7;
+}
+
+/* Buttons */
+button {
+    background: #239b56;
+    color: white;
+    padding: 12px 24px;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    margin: 8px;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+}
+
+button:hover {
+    background: #176b3a;
+    transform: translateY(-2px);
+}
+
+/* Food donation section */
+#availableDonations {
+    padding: 25px 15px;
+    margin: 15px auto;
+}
+
+/* Food donation cards */
+.food-card {
+    background: white;
+    border: 1px solid #dcebe0;
+    border-left: 6px solid #239b56;
+    border-radius: 14px;
+    padding: 22px;
+    margin: 18px auto;
+    max-width: 650px;
+    text-align: left;
+    box-shadow: 0 4px 14px rgba(30, 90, 50, 0.08);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.food-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 7px 18px rgba(30, 90, 50, 0.13);
+}
+
+.food-title {
+    color: #197641;
+    font-size: 21px;
+    margin-top: 0;
+}
+
+.food-details {
+    color: #4b5b50;
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+/* Forms */
+form {
+    background: white;
+    max-width: 500px;
+    margin: 20px auto;
+    padding: 25px;
+    border-radius: 14px;
+    box-shadow: 0 4px 14px rgba(30, 90, 50, 0.08);
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    padding: 12px;
+    margin: 8px 0 16px;
+    border: 1px solid #cbdccf;
+    border-radius: 7px;
+    font-size: 15px;
+    font-family: inherit;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+    border-color: #239b56;
+    box-shadow: 0 0 0 3px rgba(35, 155, 86, 0.12);
+}
+
+/* Form labels */
+label {
+    display: block;
+    text-align: left;
+    font-weight: 600;
+    color: #315640;
+    margin-top: 8px;
+}
+
+/* Responsive design */
+@media (max-width: 600px) {
+    h1 {
+        font-size: 23px;
+        padding: 22px 10px;
+    }
+
+    h2 {
+        font-size: 21px;
+    }
+
+    .food-card {
+        margin: 15px 10px;
+        padding: 17px;
+    }
+
+    form {
+        margin: 15px 10px;
+        padding: 18px;
+    }
+
+    button {
+        padding: 11px 18px;
+    }
+}
+
+/* Professional Admin Dashboard */
+
+#adminDashboard {
+    max-width: 1100px;
+    margin: 40px auto;
+    padding: 20px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+#adminDashboard > h2 {
+    grid-column: 1 / -1;
+    margin: 10px 0 20px;
+}
+
+.dashboard-card {
+    background: white;
+    border: 1px solid #dcebe0;
+    border-top: 5px solid #239b56;
+    border-radius: 14px;
+    padding: 22px;
+    box-shadow: 0 4px 14px rgba(30, 90, 50, 0.08);
+    text-align: center;
+}
+
+.dashboard-card h3 {
+    color: #315640;
+    font-size: 17px;
+    margin: 5px 0 15px;
+}
+
+.dashboard-card p {
+    color: #198044;
+    font-size: 30px;
+    font-weight: bold;
+    margin: 10px 0;
+}
+
+.dashboard-card:last-child {
+    grid-column: 1 / -1;
+}
+
+#ngoList {
+    text-align: left;
+    line-height: 1.8;
+}
+
+@media (max-width: 600px) {
+    #adminDashboard {
+        grid-template-columns: 1fr;
+        padding: 12px;
+    }
+}
+
+/* Registered NGO details */
+#ngoList p {
+    font-size: 15px;
+    font-weight: normal;
+    color: #4b5b50;
+    line-height: 1.7;
+    margin: 10px;
+    overflow-wrap: anywhere;
+}
+
+/* Enhanced Food Donation Cards */
+
+.food-card {
+    background: #ffffff;
+    border: 1px solid #dcebe0;
+    border-left: 7px solid #239b56;
+    border-radius: 16px;
+    padding: 25px;
+    margin: 22px auto;
+    max-width: 680px;
+    text-align: left;
+    box-shadow: 0 5px 16px rgba(30, 90, 50, 0.10);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.food-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 9px 22px rgba(30, 90, 50, 0.15);
+}
+
+.food-title {
+    color: #176b3a;
+    font-size: 23px;
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+.food-details {
+    color: #46564b;
+    font-size: 15px;
+    line-height: 1.9;
+}
+
+.food-card button {
+    margin-top: 15px;
+}
+
+/* Professional Food Donation Form */
+
+#donationForm,
+#ngoForm {
+    max-width: 600px;
+    margin: 35px auto;
+    padding: 20px;
+}
+
+#donationForm h2,
+#ngoForm h2 {
+    color: #176b3a;
+    margin-bottom: 25px;
+    font-size: 25px;
+}
+
+#donationForm form,
+#ngoForm form {
+    background: #ffffff;
+    padding: 30px;
+    border-radius: 16px;
+    border: 1px solid #dcebe0;
+    box-shadow: 0 5px 18px rgba(30, 90, 50, 0.10);
+    text-align: left;
+}
+
+#donationForm input,
+#donationForm select,
+#ngoForm input,
+#ngoForm select {
+    margin-top: 10px;
+    margin-bottom: 18px;
+}
+
+#donationForm button,
+#ngoForm button {
+    width: 100%;
+    margin: 15px 0 0;
+}
+
+/* Professional NGO Food Requests Section */
+
+#ngoRequests {
+    max-width: 1000px;
+    margin: 40px auto;
+    padding: 25px;
+    background: #ffffff;
+    border: 1px solid #dcebe0;
+    border-radius: 16px;
+    box-shadow: 0 5px 18px rgba(30, 90, 50, 0.08);
+}
+
+#ngoRequests h2 {
+    margin-top: 10px;
+    margin-bottom: 25px;
+}
+
+#requestList {
+    text-align: left;
+    line-height: 1.8;
+}
+
+#requestList p {
+    color: #4b5b50;
+    font-size: 15px;
+}
+
+@media (max-width: 600px) {
+    #ngoRequests {
+        margin: 20px 10px;
+        padding: 18px;
+    }
+}
+
+/* Individual NGO Request Cards */
+
+#requestList p {
+    background: #f4f8f5;
+    border: 1px solid #dcebe0;
+    border-left: 5px solid #239b56;
+    border-radius: 10px;
+    padding: 16px;
+    margin: 15px 0;
+    color: #315640;
+    font-size: 15px;
+    line-height: 1.8;
+    box-shadow: 0 3px 10px rgba(30, 90, 50, 0.06);
+}
+
+#requestList button {
+    margin-top: 10px;
+}
+
+/* New homepage layout */
+
+.main-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    padding: 18px 5%;
+    background: #fff;
+    box-shadow: 0 3px 12px rgba(30, 90, 50, .08);
+    flex-wrap: wrap;
+}
+
+.main-header h1 {
+    background: none;
+    color: #176b3a;
+    padding: 0;
+    margin: 0;
+    font-size: 26px;
+}
+
+.main-header nav {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.main-header nav a {
+    color: #315640;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.main-header nav a:hover {
+    color: #239b56;
+}
+
+.hero-section {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 30px;
+    max-width: 1200px;
+    margin: 35px auto;
+    padding: 35px;
+    background: #e6f2e8;
+    border-radius: 22px;
+    text-align: left;
+}
+
+.hero-content h2 {
+    font-size: 42px;
+    line-height: 1.15;
+    color: #176b3a;
+    margin: 12px 0;
+}
+
+.hero-content p {
+    max-width: 520px;
+}
+
+.hero-tag {
+    font-weight: 700;
+    color: #239b56;
+    letter-spacing: 1.5px;
+}
+
+.hero-image img {
+    width: 100%;
+    display: block;
+    border-radius: 18px;
+    object-fit: cover;
+}
+
+.welcome-section {
+    padding: 20px;
+}
+
+.feature-section {
+    max-width: 1100px;
+    margin: 25px auto 45px;
+    padding: 15px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.feature-card {
+    background: #fff;
+    border: 1px solid #dcebe0;
+    border-radius: 16px;
+    padding: 25px 18px;
+    box-shadow: 0 5px 16px rgba(30, 90, 50, .08);
+}
+
+.feature-card h2 {
+    font-size: 21px;
+    margin-top: 5px;
+}
+
+.main-footer {
+    background: #176b3a;
+    color: #fff;
+    padding: 28px 15px;
+    margin-top: 40px;
+}
+
+.main-footer h2,
+.main-footer p {
+    color: #fff;
+}
+
+@media (max-width: 700px) {
+    .hero-section {
+        grid-template-columns: 1fr;
+        margin: 18px 10px;
+        padding: 22px;
+    }
+
+    .hero-content h2 {
+        font-size: 32px;
+    }
+
+    .feature-section {
+        grid-template-columns: 1fr;
+        margin: 15px 10px;
+    }
+
+    .main-header {
+        justify-content: center;
+    }
+}
